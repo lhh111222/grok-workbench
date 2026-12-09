@@ -1,0 +1,32 @@
+{
+  "name": "grok-workbench",
+  "version": "1.0.0",
+  "description": "Local-first web workbench for the xAI Grok API: chat, context packing, and prompt drafting.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "grok-workbench": "./server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "grok",
+    "xai",
+    "llm",
+    "local-first",
+    "developer-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lhh111222/grok-workbench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lhh111222/grok-workbench/issues"
+  },
+  "homepage": "https://github.com/lhh111222/grok-workbench"
+}

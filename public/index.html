@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Grok Workbench</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#composer">Skip to composer</a>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <p class="kicker">Local Grok API</p>
+          <h1>Workbench</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <p class="status" id="status" role="status"></p>
+        <button type="button" id="open-settings">Settings</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="rail" aria-label="Prompt and context">
+        <section>
+          <label for="system">System prompt</label>
+          <textarea id="system" name="system" rows="8" maxlength="20000" placeholder="You are Grok. Be direct. Prefer working code over advice."></textarea>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h2>Context pack</h2>
+            <p id="pack-meta">No files yet.</p>
+          </div>
+          <label class="drop" id="dropzone" for="files">
+            <input id="files" name="files" type="file" multiple>
+            <strong>Drop files here</strong>
+            <span>or click to choose. They stay in the browser until you attach them.</span>
+          </label>
+          <ul class="file-list" id="file-list"></ul>
+          <div class="row">
+            <button type="button" id="attach-pack">Attach to next message</button>
+            <button type="button" id="copy-pack" class="ghost">Copy pack</button>
+            <button type="button" id="clear-pack" class="ghost">Clear</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="stage" aria-label="Conversation">
+        <div class="log" id="log">
+          <div class="empty" id="empty">
+            <p>A local workbench for the Grok API.</p>
+            <p>Pack a few files, set a system prompt, then talk to the model. The API key stays on this machine.</p>
+          </div>
+        </div>
+        <form id="composer" class="composer">
+          <label class="visually-hidden" for="prompt">Message</label>
+          <textarea id="prompt" name="prompt" rows="3" maxlength="100000" placeholder="Ask Grok. Enter sends, Shift+Enter makes a new line." required></textarea>
+          <div class="composer-bar">
+            <label class="inline">
+              Model
+              <select id="model" name="model">
+                <option value="grok-4.7" selected>grok-4.7</option>
+                <option value="grok-4.6">grok-4.6</option>
+                <option value="grok-4.5">grok-4.5</option>
+                <option value="grok-4">grok-4</option>
+                <option value="grok-3">grok-3</option>
+                <option value="grok-3-mini">grok-3-mini</option>
+              </select>
+            </label>
+            <label class="inline">
+              Temperature
+              <input id="temperature" name="temperature" type="number" min="0" max="2" step="0.1" value="0.7">
+            </label>
+            <button type="button" id="stop" hidden>Stop</button>
+            <button type="button" id="clear-chat" class="ghost">New chat</button>
+            <button type="submit" id="send">Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="settings" aria-labelledby="settings-title" closedby="none">
+      <form id="settings-form" method="dialog">
+        <h1 id="settings-title">Settings</h1>
+        <p>Keys are stored only in this browser, or in a local <code>.env</code> file. They are sent to the Grok API through this machine, never written to a remote server of this app.</p>
+
+        <label for="api-key">xAI API key</label>
+        <div class="secret">
+          <input id="api-key" name="api-key" type="password" autocomplete="off" spellcheck="false" maxlength="200" placeholder="xai-...">
+          <button type="button" id="toggle-key" aria-pressed="false" aria-controls="api-key">Show</button>
+        </div>
+
+        <label for="base-url">API base URL</label>
+        <input id="base-url" name="base-url" type="url" inputmode="url" autocomplete="off" value="https://api.x.ai/v1">
+
+        <p class="hint">Create a key at <a href="https://console.x.ai" rel="noreferrer">console.x.ai</a>. You can also put <code>XAI_API_KEY</code> in <code>.env</code> and skip this field.</p>
+
+        <div class="dialog-actions">
+          <button type="submit" value="cancel">Cancel</button>
+          <button type="submit" value="save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
